@@ -1,48 +1,55 @@
 # Visualtests examples
 
-Three small projects capture screenshots and send them to [Visualtests](https://visualtests.dev).
-Each uploads to its own suite, so its default-branch build becomes the reference for later runs.
+Capture your first screenshots with Playwright, Ladle, or a folder of PNGs. Then change one badge
+and review it at desktop and mobile widths.
 
-| Example | Capture | Upload |
-| --- | --- | --- |
-| [Playwright test](playwright/plan.spec.mjs) | `@visualtests/playwright` captures an element in a regular test and writes a PNG and sidecar. | The [Visualtests Action](https://github.com/visualtests-dev/action) uploads the `playwright` suite. |
-| [Ladle stories](ladle/src/status-badge.stories.jsx) | `@visualtests/capture` renders two stories at desktop and mobile sizes. | The Action uploads the `ladle` suite. |
-| [Existing PNGs](existing-pngs/capture.mjs) | Playwright's browser API generates one ordinary PNG. Point the upload at any directory of PNGs from your own runner. | `@visualtests/cli` uploads the `existing-pngs` suite. |
+| Baseline | After changing the badge color |
+| --- | --- |
+| ![Green Ready for review badge](docs/images/ready-before.png) | ![Blue Ready for review badge](docs/images/ready-after.png) |
 
-## Capture and preview locally
+## Capture and preview
 
-Use the Node version in [`.node-version`](.node-version) and the pnpm version in
-[`package.json`](package.json). The lockfile pins the SDK preview builds and their dependencies.
+Use the Node and pnpm versions in [`.node-version`](.node-version) and [`package.json`](package.json).
+The lockfile pins preview builds of the Visualtests SDKs.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
-pnpm exec visualtests-capture install
 ```
 
-| Example | Capture | Preview |
-| --- | --- | --- |
-| Playwright | `pnpm run capture:playwright` | `pnpm run plan:playwright` |
-| Ladle | `pnpm run capture:ladle` | `pnpm run plan:ladle` |
-| Existing PNGs | `pnpm run capture:png` | `pnpm run plan:png` |
+Pick a row. Install its browser, capture the screenshots, then preview the upload.
+
+| Example | Install the browser | Capture | Preview |
+| --- | --- | --- | --- |
+| [Playwright test](playwright/plan.spec.mjs) | `pnpm exec playwright install chromium` | `pnpm run capture:playwright` | `pnpm run plan:playwright` |
+| [Ladle stories](ladle/src/status-badge.stories.jsx) | `pnpm exec visualtests-capture install` | `pnpm run capture:ladle` | `pnpm run plan:ladle` |
+| [Existing PNGs](existing-pngs/capture.mjs) | `pnpm exec playwright install chromium` | `pnpm run capture:png` | `pnpm run plan:png` |
 
 Captures go into `artifacts/`. The preview validates the files and prints the suite and screenshot
-names. It runs without a Visualtests token or an upload.
+names without contacting Visualtests. Expect two Playwright captures (`pricing/team-plan` and
+`pricing/contact-link`), four Ladle captures (two stories at two widths), or one existing PNG
+(`team-plan`).
 
-## Upload from GitHub Actions
+## Review your first change
 
-1. Add your repository to the [Visualtests GitHub App installation](https://github.com/apps/visualtests-dev/installations/new).
-   Open [Visualtests](https://app.visualtests.dev) and confirm the repository appears in your
-   organization.
-2. Set the repository Actions variable `VISUALTESTS_UPLOADS_ENABLED` to `true` after linking.
-   The [workflow](.github/workflows/visual.yml) uses GitHub OIDC for uploads.
-3. Run **Visual examples** from the default branch and wait for each suite to have an accepted
-   build. On a same-repository pull request, change the heading in [the plan card](fixtures/plan.html)
-   or a color in [the badge stories](ladle/src/status-badge.stories.jsx). Follow the review link in
-   the upload output.
+1. Fork this repo and add your fork to the [Visualtests GitHub App installation](https://github.com/apps/visualtests-dev/installations/new).
+   Confirm the fork appears in [Visualtests](https://app.visualtests.dev).
+2. Enable Actions on the fork and set its repository Actions variable `VISUALTESTS_UPLOADS_ENABLED`
+   to `true`. Run **Visual examples** on its default branch, then confirm Visualtests shows a
+   baseline for each suite.
+3. On a new branch in that same fork, open [the badge stories](ladle/src/status-badge.stories.jsx)
+   and change the **Ready for review** badge color from `#c8edcf` to `#83b5f4`. Open a pull request
+   against your fork's default branch.
+4. Open the Ladle review link from the GitHub check or the workflow output. Expect two changed
+   **Ready for review** captures (desktop and mobile) and two unchanged **Waiting for screenshots**
+   captures. The Playwright and existing PNG suites should stay unchanged.
 
-With uploads disabled or on a fork pull request, the workflow still captures and previews the
-screenshots. For a local upload, provide a repository upload key as `VISUALTESTS_TOKEN` in your shell
-and run `pnpm run upload:playwright`, `pnpm run upload:ladle`, or `pnpm run upload:png` after capture.
+The [workflow](.github/workflows/visual.yml) uploads with GitHub OIDC. It still captures and
+previews screenshots when uploads are disabled or a pull request comes from another fork.
+For a local upload, set `VISUALTESTS_TOKEN` to your repository upload key and run
+`pnpm run upload:playwright`, `pnpm run upload:ladle`, or `pnpm run upload:png` after capture.
+See the [Visualtests quick start](https://visualtests.dev/docs/) for help with setup.
 
-See the [Visualtests quick start](https://visualtests.dev/docs/) for help with setup and baselines.
+## Recipes
+
+- [Rerun one Playwright screenshot against the full baseline](recipes/subset-playwright.md)
+- [Mask a changing timestamp in a Ladle story](recipes/ladle-mask.md)
