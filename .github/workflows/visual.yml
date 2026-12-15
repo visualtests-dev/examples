@@ -1,0 +1,71 @@
+name: Visual examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Playwright
+            example: playwright
+            suite: playwright
+          - name: Ladle
+            example: ladle
+            suite: ladle
+          - name: Existing PNGs
+            example: png
+            suite: existing-pngs
+    env:
+      EXAMPLE: ${{ matrix.example }}
+      UPLOAD_ENABLED: >-
+        ${{ vars.VISUALTESTS_UPLOADS_ENABLED == 'true' &&
+        github.actor != 'dependabot[bot]' &&
+        ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+        (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 201
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium for Playwright
+        if: matrix.example != 'ladle'
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Install Chromium for Ladle capture
+        if: matrix.example == 'ladle'
+        run: pnpm exec visualtests-capture install --with-deps
+      - name: Capture screenshots
+        run: pnpm run "capture:$EXAMPLE"
+      - name: Preview the upload
+        run: pnpm run "plan:$EXAMPLE"
+      - name: Upload SDK captures with the Visualtests Action
+        if: env.UPLOAD_ENABLED == 'true' && matrix.example != 'png'
+        uses: visualtests-dev/action@6653cfec5d351932fefb196b8c5e81964363eaf3
+        with:
+          suite: ${{ matrix.suite }}
+          path: artifacts/${{ matrix.example }}
+          require-sidecars: true
+      - name: Upload existing PNGs with the CLI
+        if: env.UPLOAD_ENABLED == 'true' && matrix.example == 'png'
+        run: pnpm run upload:png

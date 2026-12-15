@@ -1,0 +1,30 @@
+{
+  "name": "visualtests-examples",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.2",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "capture:playwright": "playwright test",
+    "capture:ladle": "ladle build --outDir artifacts/ladle-build && visualtests-capture ladle artifacts/ladle-build --out artifacts/ladle",
+    "capture:png": "node existing-pngs/capture.mjs",
+    "plan:playwright": "visualtests upload artifacts/playwright --suite playwright --require-sidecars --dry-run --json",
+    "plan:ladle": "visualtests upload artifacts/ladle --suite ladle --require-sidecars --dry-run --json",
+    "plan:png": "visualtests upload artifacts/png --suite existing-pngs --dry-run --json",
+    "upload:playwright": "visualtests upload artifacts/playwright --suite playwright --require-sidecars",
+    "upload:ladle": "visualtests upload artifacts/ladle --suite ladle --require-sidecars",
+    "upload:png": "visualtests upload artifacts/png --suite existing-pngs"
+  },
+  "devDependencies": {
+    "@ladle/react": "5.1.1",
+    "@playwright/test": "1.66.0",
+    "@visualtests/capture": "github:visualtests-dev/sdk#capture",
+    "@visualtests/cli": "github:visualtests-dev/sdk#cli",
+    "@visualtests/playwright": "github:visualtests-dev/sdk#playwright",
+    "playwright": "1.66.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
