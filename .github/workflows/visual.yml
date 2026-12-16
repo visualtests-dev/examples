@@ -61,7 +61,7 @@ jobs:
         run: pnpm run "plan:$EXAMPLE"
       - name: Upload SDK captures with the Visualtests Action
         if: env.UPLOAD_ENABLED == 'true' && matrix.example != 'png'
-        uses: visualtests-dev/action@6653cfec5d351932fefb196b8c5e81964363eaf3
+        uses: visualtests-dev/action@25b374cbaeb284735ee27e5ebda9572ce36ea6ac
         with:
           suite: ${{ matrix.suite }}
           path: artifacts/${{ matrix.example }}

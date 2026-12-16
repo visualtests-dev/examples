@@ -19,7 +19,7 @@ importers:
         version: https://codeload.github.com/visualtests-dev/sdk/tar.gz/aa91131622178bbca41fa5e86a18dcad42f9c10c
       '@visualtests/cli':
         specifier: github:visualtests-dev/sdk#cli
-        version: https://codeload.github.com/visualtests-dev/sdk/tar.gz/8b579ca155ed8a3115017f76492e8e5eedaaf947
+        version: https://codeload.github.com/visualtests-dev/sdk/tar.gz/931f1c2b9eb2b95f3861d2c8c4868a3622fa0166
       '@visualtests/playwright':
         specifier: github:visualtests-dev/sdk#playwright
         version: https://codeload.github.com/visualtests-dev/sdk/tar.gz/dd0952dcae46e60f635750f961bfc07b72cda5af(@playwright/test@1.66.0)
@@ -695,8 +695,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@visualtests/cli@https://codeload.github.com/visualtests-dev/sdk/tar.gz/8b579ca155ed8a3115017f76492e8e5eedaaf947':
-    resolution: {gitHosted: true, integrity: sha512-2Fq5t/XLa1hSpJTw0gndyZJmWED4v9gJaI+urfnMR0cK0FOyOm0tgFUyO98bd4pj4H6av5pfc/WkVSDQKIiaqg==, tarball: https://codeload.github.com/visualtests-dev/sdk/tar.gz/8b579ca155ed8a3115017f76492e8e5eedaaf947}
+  '@visualtests/cli@https://codeload.github.com/visualtests-dev/sdk/tar.gz/931f1c2b9eb2b95f3861d2c8c4868a3622fa0166':
+    resolution: {gitHosted: true, integrity: sha512-Q4N1/4jNizaKqfICRFsnALWCdeyXVKA0sIRGGUi+yPDWGCfAuqxT8ZLFbkVa7fpzMEJcvWHzoXAPKnxxIyXOKA==, tarball: https://codeload.github.com/visualtests-dev/sdk/tar.gz/931f1c2b9eb2b95f3861d2c8c4868a3622fa0166}
     version: 0.1.1
     engines: {node: '>=22'}
     hasBin: true
@@ -2595,7 +2595,7 @@ snapshots:
       unicode-case-folding: 2.1.0
       zod: 4.6.7
 
-  '@visualtests/cli@https://codeload.github.com/visualtests-dev/sdk/tar.gz/8b579ca155ed8a3115017f76492e8e5eedaaf947':
+  '@visualtests/cli@https://codeload.github.com/visualtests-dev/sdk/tar.gz/931f1c2b9eb2b95f3861d2c8c4868a3622fa0166':
     dependencies:
       zod: 4.6.7
 
