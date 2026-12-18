@@ -9,7 +9,8 @@ preview it as a separate suite.
 
 ```sh
 pnpm exec ladle build --stories 'ladle/recipes/**/*.stories.jsx' --outDir artifacts/ladle-clock-build
-pnpm exec visualtests-capture ladle artifacts/ladle-clock-build --out artifacts/ladle-clock
+pnpm exec visualtests-capture ladle artifacts/ladle-clock-build --out artifacts/ladle-clock \
+  --viewport=desktop=1280x800 --viewport=mobile=390x844
 pnpm exec visualtests upload artifacts/ladle-clock --suite ladle-clock --require-sidecars --dry-run --json
 ```
 

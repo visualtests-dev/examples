@@ -7,8 +7,10 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "build:ladle": "ladle build --outDir artifacts/ladle-build",
+    "build:storybook": "storybook build --output-dir artifacts/storybook-build",
     "capture:playwright": "playwright test",
-    "capture:ladle": "ladle build --outDir artifacts/ladle-build && visualtests-capture ladle artifacts/ladle-build --out artifacts/ladle --viewport=desktop=1280x800 --viewport=mobile=390x844",
+    "capture:ladle": "pnpm run build:ladle && visualtests-capture ladle artifacts/ladle-build --out artifacts/ladle --viewport=desktop=1280x800 --viewport=mobile=390x844",
     "capture:png": "node existing-pngs/capture.mjs",
     "plan:playwright": "visualtests upload artifacts/playwright --suite playwright --require-sidecars --dry-run --json",
     "plan:ladle": "visualtests upload artifacts/ladle --suite ladle --require-sidecars --dry-run --json",
@@ -20,11 +22,13 @@
   "devDependencies": {
     "@ladle/react": "5.1.1",
     "@playwright/test": "1.66.0",
+    "@storybook/react-vite": "11.0.7",
     "@visualtests/capture": "0.1.0",
     "@visualtests/cli": "0.1.1",
     "@visualtests/playwright": "0.1.1",
     "playwright": "1.66.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "storybook": "11.0.7"
   }
 }

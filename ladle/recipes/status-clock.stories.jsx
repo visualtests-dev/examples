@@ -1,5 +1,5 @@
 import React from "react";
-import { StatusBadge } from "../src/StatusBadge.jsx";
+import { StatusBadge } from "../../fixtures/StatusBadge.jsx";
 
 export const StatusClock = () => {
   const utcTime = new Date().toISOString().slice(11, 19);

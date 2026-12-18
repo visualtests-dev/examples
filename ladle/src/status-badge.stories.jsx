@@ -1,5 +1,5 @@
 import React from "react";
-import { StatusBadge } from "./StatusBadge.jsx";
+import { readyColor, StatusBadge, waitingColor } from "../../fixtures/StatusBadge.jsx";
 
-export const Ready = () => <StatusBadge color="#c8edcf">Ready for review</StatusBadge>;
-export const Waiting = () => <StatusBadge color="#f4e1ae">Waiting for screenshots</StatusBadge>;
+export const Ready = () => <StatusBadge color={readyColor}>Ready for review</StatusBadge>;
+export const Waiting = () => <StatusBadge color={waitingColor}>Waiting for screenshots</StatusBadge>;

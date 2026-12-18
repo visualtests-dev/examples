@@ -1,5 +1,8 @@
 import React from "react";
 
+export const readyColor = "#c8edcf";
+export const waitingColor = "#f4e1ae";
+
 export function StatusBadge({ children, color }) {
   return (
     <span style={{

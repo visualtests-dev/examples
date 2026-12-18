@@ -28,6 +28,9 @@ jobs:
           - name: Ladle
             example: ladle
             suite: ladle
+          - name: Storybook
+            example: storybook
+            suite: storybook
           - name: Existing PNGs
             example: png
             suite: existing-pngs
@@ -50,22 +53,46 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Install Chromium for Playwright
-        if: matrix.example != 'ladle'
+        if: matrix.example == 'playwright' || matrix.example == 'png'
         run: pnpm exec playwright install --with-deps chromium
       - name: Install Chromium for Ladle capture
-        if: matrix.example == 'ladle'
+        if: matrix.example == 'ladle' && env.UPLOAD_ENABLED != 'true'
         run: pnpm exec visualtests-capture install --with-deps
       - name: Capture screenshots
+        if: matrix.example == 'playwright' || matrix.example == 'png' || (matrix.example == 'ladle' && env.UPLOAD_ENABLED != 'true')
         run: pnpm run "capture:$EXAMPLE"
       - name: Preview the upload
+        if: matrix.example == 'playwright' || matrix.example == 'png' || (matrix.example == 'ladle' && env.UPLOAD_ENABLED != 'true')
         run: pnpm run "plan:$EXAMPLE"
-      - name: Upload SDK captures with the Visualtests Action
-        if: env.UPLOAD_ENABLED == 'true' && matrix.example != 'png'
-        uses: visualtests-dev/action@25b374cbaeb284735ee27e5ebda9572ce36ea6ac
+      - name: Upload Playwright captures
+        if: env.UPLOAD_ENABLED == 'true' && matrix.example == 'playwright'
+        uses: visualtests-dev/action@3e32074ef986767651bac0789869b2861161d347
         with:
           suite: ${{ matrix.suite }}
           path: artifacts/${{ matrix.example }}
           require-sidecars: true
+      - name: Build Ladle for the Action
+        if: env.UPLOAD_ENABLED == 'true' && matrix.example == 'ladle'
+        run: pnpm run build:ladle
+      - name: Capture and upload Ladle
+        if: env.UPLOAD_ENABLED == 'true' && matrix.example == 'ladle'
+        uses: visualtests-dev/action/ladle@3e32074ef986767651bac0789869b2861161d347
+        with:
+          build-dir: artifacts/ladle-build
+          viewports: |
+            desktop=1280x800
+            mobile=390x844
+      - name: Build Storybook
+        if: matrix.example == 'storybook'
+        run: pnpm run build:storybook
+      - name: Capture and upload Storybook
+        if: env.UPLOAD_ENABLED == 'true' && matrix.example == 'storybook'
+        uses: visualtests-dev/action/storybook@3e32074ef986767651bac0789869b2861161d347
+        with:
+          build-dir: artifacts/storybook-build
+          viewports: |
+            desktop=1280x800
+            mobile=390x844
       - name: Upload existing PNGs with the CLI
         if: env.UPLOAD_ENABLED == 'true' && matrix.example == 'png'
         run: pnpm run upload:png
