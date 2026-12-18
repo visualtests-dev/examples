@@ -8,7 +8,7 @@
   },
   "scripts": {
     "capture:playwright": "playwright test",
-    "capture:ladle": "ladle build --outDir artifacts/ladle-build && visualtests-capture ladle artifacts/ladle-build --out artifacts/ladle",
+    "capture:ladle": "ladle build --outDir artifacts/ladle-build && visualtests-capture ladle artifacts/ladle-build --out artifacts/ladle --viewport=desktop=1280x800 --viewport=mobile=390x844",
     "capture:png": "node existing-pngs/capture.mjs",
     "plan:playwright": "visualtests upload artifacts/playwright --suite playwright --require-sidecars --dry-run --json",
     "plan:ladle": "visualtests upload artifacts/ladle --suite ladle --require-sidecars --dry-run --json",
@@ -20,9 +20,9 @@
   "devDependencies": {
     "@ladle/react": "5.1.1",
     "@playwright/test": "1.66.0",
-    "@visualtests/capture": "github:visualtests-dev/sdk#capture",
-    "@visualtests/cli": "github:visualtests-dev/sdk#cli",
-    "@visualtests/playwright": "github:visualtests-dev/sdk#playwright",
+    "@visualtests/capture": "0.1.0",
+    "@visualtests/cli": "0.1.1",
+    "@visualtests/playwright": "0.1.1",
     "playwright": "1.66.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"

@@ -10,7 +10,7 @@ and review it at desktop and mobile widths.
 ## Capture and preview
 
 Use the Node and pnpm versions in [`.node-version`](.node-version) and [`package.json`](package.json).
-The lockfile pins preview builds of the Visualtests SDKs.
+The package manifest and lockfile pin released Visualtests SDK versions.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -48,6 +48,14 @@ previews screenshots when uploads are disabled or a pull request comes from anot
 For a local upload, set `VISUALTESTS_TOKEN` to your repository upload key and run
 `pnpm run upload:playwright`, `pnpm run upload:ladle`, or `pnpm run upload:png` after capture.
 See the [Visualtests quick start](https://visualtests.dev/docs/) for help with setup.
+
+## Use your own stories or Cypress tests
+
+- Copy the [Ladle workflow](https://github.com/visualtests-dev/action/blob/main/examples/ladle.yml)
+  or [Storybook workflow](https://github.com/visualtests-dev/action/blob/main/examples/storybook.yml)
+  to capture and upload a story build from your repository.
+- Follow the [Cypress example](https://github.com/visualtests-dev/sdk/tree/main/examples/cypress)
+  to add named screenshots to your existing tests.
 
 ## Recipes
 
